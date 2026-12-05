@@ -5,3 +5,5 @@ Submit contributions through pull requests. A maintainer reviews each pull reque
 ## Development
 
 There is no build step yet.
+
+This project follows the Contributor Covenant code of conduct.
