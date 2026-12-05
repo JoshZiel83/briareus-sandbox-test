@@ -6,4 +6,4 @@ Submit contributions through pull requests. A maintainer reviews each pull reque
 
 There is no build step yet.
 
-This project follows the [Contributor Covenant](https://www.contributor-covenant.org/) code of conduct.
+This project follows the Contributor Covenant code of conduct.
