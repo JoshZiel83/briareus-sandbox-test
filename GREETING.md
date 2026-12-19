@@ -1,2 +1,2 @@
 Hello from the factory.
-Workers commit locally.
+Workers commit changes locally.
