@@ -52,18 +52,34 @@ def is_solved(board):
     )
 
 
-def render(board):
+def render(board, title="SUDOKU"):
+    import os
+    color = os.environ.get("NO_COLOR") is None
+    def paint(text, code):
+        return f"\033[{code}m{text}\033[0m" if color else text
     lines = []
+    width = 9 * 3 + 2
+    border = "\u2500" * 9 + "\u252C" + "\u2500" * 9 + "\u252C" + "\u2500" * 9
+    header = "\u2554" + "\u2500" * (width + 2) + "\u2557"
+    lines.append(paint(header, "1;36"))
+    lines.append(paint("\u2551", "1;36") + " " + paint(f"{title:^{width}}", "1;33") + " " + paint("\u2551", "1;36"))
+    lines.append(paint("\u255A" + "\u2500" * (width + 2) + "\u255D", "1;36"))
     for r in range(SIZE):
         if r % BOX == 0:
-            lines.append("------+-------+------")
+            lines.append(paint("\u251C" + "\u2500" * 9 + "\u253C" + "\u2500" * 9 + "\u253C" + "\u2500" * 9 + "\u2524", "1;36"))
         cells = []
         for c in range(SIZE):
             if c % BOX == 0:
-                cells.append("|")
-            cells.append(str(board[r][c]) if board[r][c] != 0 else ".")
-        lines.append(" ".join(cells))
-    lines.append("------+-------+------")
+                cells.append(paint("\u2503", "1;36"))
+            val = board[r][c]
+            if val == 0:
+                cells.append(paint(" \u00B7 ", "2"))
+            else:
+                cells.append(paint(f" {val} ", "1;32" if val == SOLUTION[r][c] else "1;31"))
+        lines.append(paint("\u2503", "1;36") + "".join(cells[1:]) + paint("\u2503", "1;36"))
+    lines.append(paint("\u2514" + "\u2500" * 9 + "\u2534" + "\u2500" * 9 + "\u2534" + "\u2500" * 9 + "\u2518", "1;36"))
+    filled = sum(1 for r in range(SIZE) for c in range(SIZE) if board[r][c] != 0)
+    lines.append(paint(f"Progress: {filled}/81", "2"))
     return "\n".join(lines)
 
 
